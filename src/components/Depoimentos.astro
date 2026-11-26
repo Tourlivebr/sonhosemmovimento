@@ -1,5 +1,8 @@
 ---
 const U = (id, g) => `https://images.unsplash.com/${id}?w=150&h=150&fit=crop&crop=faces${g ?? ''}`;
+const fotosClientes = Array.from({ length: 21 }, (_, index) =>
+  `/images/clientes/clientes (${index + 1}).jpeg`
+);
 const depoimentos = [
   {
     id: 1,
@@ -69,6 +72,19 @@ const depoimentos = [
 ---
 
 <section id="depoimentos" class="relative py-16 lg:py-20">
+  <div class="mb-12">
+    <div id="clientes-carousel" class="photo-marquee" aria-label="Carrossel automático de fotos de clientes">
+      <div class="photo-marquee__track">
+        {fotosClientes.map((foto, index) => (
+          <img src={foto} alt={`Momento ${index + 1} com clientes da Sonhos em Movimento`} loading={index < 7 ? 'eager' : 'lazy'} />
+        ))}
+        {fotosClientes.map((foto) => (
+          <img src={foto} alt="" aria-hidden="true" loading="lazy" />
+        ))}
+      </div>
+    </div>
+  </div>
+
   <div class="container mx-auto px-4 relative z-20">
     <div class="text-center mb-12">
       <h2 class="text-3xl lg:text-4xl font-bold text-dark-900 dark:text-white mb-4">
@@ -159,6 +175,27 @@ const depoimentos = [
     </div>
   </div>
 </section>
+
+<style>
+  .photo-marquee { overflow: hidden; overflow: clip; }
+  .photo-marquee__track {
+    display: flex;
+    width: max-content;
+    animation: photo-marquee-scroll 120s linear infinite;
+    will-change: transform;
+  }
+  .photo-marquee__track img {
+    display: block;
+    width: clamp(210px, 15.2vw, 300px);
+    height: clamp(210px, 18vw, 280px);
+    flex: none;
+    object-fit: cover;
+  }
+  @keyframes photo-marquee-scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+</style>
 
 <script>
   // Funcionalidade do carrossel de depoimentos
